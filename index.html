@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thoughts On Process</title>
+    <link rel="icon" type="image/x-icon" href="public/images/cute-ghost.ico">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,700;1,400&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Define day/night colors as CSS variables */
+            --sky-color: #87CEEB;
+            --mountain-fill: #a8a29e; /* stone-400 */
+            --mountain-stroke: #57534e; /* stone-600 */
+            --glass-bg: rgba(245, 245, 244, 0.85); /* stone-100 @ 85% */
+            --text-primary: #1c1917; /* stone-900 */
+            --text-secondary: #44403c; /* stone-700 */
+            --text-link: #57534e; /* stone-600 */
+        }
+
+        body {
+            font-family: 'Lora', serif;
+            background-color: var(--sky-color); /* Page background is the sky */
+            color: var(--text-secondary);
+            transition: background-color 0.2s ease-out;
+        }
+
+        .manifesto-text h1, .manifesto-text h2 {
+            font-family: 'Playfair Display', serif;
+            color: var(--text-primary);
+        }
+        .manifesto-text p, .manifesto-text li {
+            color: var(--text-secondary);
+        }
+        .manifesto-text a {
+            color: var(--text-link);
+            text-decoration: underline;
+        }
+        .manifesto-text a:hover {
+            color: var(--text-primary);
+        }
+        
+        /* Hide scrollbar */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        /* Frosted Glass Effect */
+        .glass-pane {
+            background-color: var(--glass-bg);
+            backdrop-filter: blur(0px);
+            -webkit-backdrop-filter: blur(0px);
+            transition: background-color 0.2s ease-out;
+        }
+
+        /* --- NEW ANIMATION STYLES --- */
+        #animation-container {
+            transition: opacity 0.5s ease-in-out;
+        }
+        
+        #animation-container svg #sun {
+            transition: fill 0.2s ease-out;
+        }
+        #animation-container svg #mountains {
+            fill: var(--mountain-fill);
+            stroke: var(--mountain-stroke);
+            stroke-width: 2;
+            transition: fill 0.2s ease-out, stroke 0.2s ease-out;
+        }
+        #animation-container svg .star {
+            fill: #FFFFFF;
+            transition: opacity 0.5s ease-out;
+        }
+
+        /* Bird flapping animation */
+        @keyframes flap {
+            0%, 100% {
+                transform: rotate(0deg);
+            }
+            50% {
+                transform: rotate(15deg);
+            }
+        }
+        #bird-wing {
+            animation: flap 0.5s infinite ease-in-out;
+            transform-origin: 10px 10px; /* Adjust origin to wing joint */
+        }
+        
+        @keyframes fly-across {
+            0% {
+                transform: translateX(-10vw);
+            }
+            100% {
+                transform: translateX(110vw);
+            }
+        }
+        
+        #bird1 { animation: fly-across 30s linear infinite 0s; }
+        #bird2 { animation: fly-across 25s linear infinite 5s; }
+
+    </style>
+</head>
+<body class="overflow-hidden">
+
+    <div class="relative w-full h-screen">
+        <!-- Background Animation Pane --><div class="fixed top-0 left-0 w-full h-full animation-parent">
+            <div id="animation-container" class="w-full h-full">
+                <!-- JS will populate this with SVG --></div>
+        </div>
+
+        <!-- Foreground Text Pane --><div id="manifesto-content" class="manifesto-text absolute top-0 left-0 w-full lg:w-1/2 h-screen overflow-y-auto p-8 md:p-12 lg:p-16 no-scrollbar glass-pane">
+            <div class="max-w-prose space-y-10">
+                <section data-section="0" class="min-h-[50vh] py-16">
+                    <h1 class="text-4xl md:text-5xl font-bold mb-6">Thoughts On Process</h1>
+                    <p class="text-lg leading-relaxed">The focus should not be on creating products. The focus should be on creating process. The products that emerge are artifacts of that learning—experiments run to test, measure, and refine the process itself.</p>
+                </section>
+
+                <section data-section="1" class="min-h-[50vh] py-16">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-8">Core Principles</h2>
+                    <ul class="space-y-6">
+                        <li><strong class="font-semibold" style="color: var(--text-primary);">The Process is the Product.</strong> The primary goal is to master the system of creation. Software is built to understand how to build software better.</li>
+                        <li><strong class="font-semibold" style="color: var(--text-primary);">Build to Learn.</strong> Actively learn by hand-building alongside AI, not just using it as a black box. The goal is to force a first-principles understanding through direct engagement.</li>
+                        <li><strong class="font-semibold" style="color: var(--text-primary);">Minimal Complexity.</strong> Build only what is needed. If a system's complexity grows beyond what can be held in a single mind, it's no longer a tool for learning—it's a liability.</li>
+                        <li><strong class="font-semibold" style="color: var(--text-primary);">Stay Practical.</strong> Build by default, but use the best tool for the job. If something isn't working, drop it and try again. Stay loyal to the process, not to specific tools or products.</li>
+                    </ul>
+                </section>
+
+                <section data-section="2" class="min-h-[50vh] py-16">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-8">How It Operates</h2>
+                    <ul class="space-y-6">
+                        <li><strong class="font-semibold" style="color: var(--text-primary);">AI-Human Partnership.</strong> AI assists, it doesn't replace. Use AI to automate toil and accelerate exploration, but the core act of building and reasoning remains human-led.</li>
+                        <li><strong class="font-semibold" style="color: var(--text-primary);">Constant Experimentation.</strong> The state of the art is the starting line. The latest tools, models, and techniques are actively sought out and implemented to test their impact on the process.</li>
+                        <li><strong class="font-semibold" style="color: var(--text-primary);">Document and Share.</strong> A process that isn't documented is not a process—it's a habit. Everything is documented. What is learned, and the internal tools, are shared openly.</li>
+                        <li><strong class="font-semibold" style="color: var(--text-primary);">Feedback as Data.</strong> Feedback is not criticism; it is data. Products are used to gather data on the effectiveness of the process.</li>
+                    </ul>
+                </section>
+                
+                 <section data-section="3" class="py-16">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-8">Data-Driven Refinement</h2>
+                    <p>The system is in a constant state of refinement. Data and patterns are used to track what works and what doesn't. Everything is measured, bottlenecks are found, and they are eliminated.</p>
+                </section>
+
+                <section data-section="4" class="min-h-[50vh] py-16">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-8">Ethics</h2>
+                    <ul class="space-y-6">
+                        <li><strong class="font-semibold" style="color: var(--text-primary);">Local-First & Decentralized.</strong> Local-first, decentralized systems are built that put users in control of their data. Every product released is an experiment in empowering users to choose how they navigate, store, and share their information—testing and refining the approach to user agency and data sovereignty.</li>
+                        <li><strong class="font-semibold" style="color: var(--text-primary);">Human-Centric Augmentation.</strong> The goal is to augment human understanding, not just output. Tools should be designed to make us better thinkers, not just more efficient producers.</li>
+                        <li><strong class="font-semibold" style="color: var(--text-primary);">Value the Raw.</strong> The messy, honest, unedited human voice is the most valuable data that can be collected. Raw experience is sought out as the ultimate ground truth.</li>
+                    </ul>
+                </section>
+                
+                <section data-section="5" class="py-16">
+                    <p class="text-right">— <a href="https://kai4avaya.github.io/markdown/?file=about-kai-kleinbard.md" target="_blank">Kai Kleinbard</a>, 2025</p>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const manifestoContent = document.getElementById('manifesto-content');
+            const animationContainer = document.getElementById('animation-container');
+            const svgNS = "http://www.w3.org/2000/svg";
+            const rootStyle = document.documentElement.style;
+
+            let w = window.innerWidth;
+            let h = window.innerHeight;
+
+            // --- Color & Position Definitions ---
+            const DAY_SKY = [135, 206, 235]; // #87CEEB
+            const NIGHT_SKY = [25, 25, 112]; // #191970
+            
+            const DAY_SUN = [255, 255, 0]; // Yellow
+            const SETTING_SUN = [255, 69, 0]; // Red-Orange
+            const NIGHT_SUN = [25, 25, 112]; // Same as night sky (hidden)
+
+            const DAY_MOUNTAIN_FILL = [168, 162, 158]; // stone-400
+            const NIGHT_MOUNTAIN_FILL = [41, 37, 36]; // stone-800
+            const DAY_MOUNTAIN_STROKE = [87, 83, 78]; // stone-600
+            const NIGHT_MOUNTAIN_STROKE = [28, 25, 23]; // stone-900
+
+            const DAY_GLASS = [245, 245, 244, 0.85]; // stone-100
+            const NIGHT_GLASS = [28, 25, 23, 0.85]; // stone-900
+
+            const DAY_TEXT_PRIMARY = [28, 25, 23]; // stone-900
+            const NIGHT_TEXT_PRIMARY = [245, 245, 244]; // stone-100
+            const DAY_TEXT_SECONDARY = [68, 64, 60]; // stone-700
+            const NIGHT_TEXT_SECONDARY = [168, 162, 158]; // stone-400
+            const DAY_TEXT_LINK = [87, 83, 78]; // stone-600
+            const NIGHT_TEXT_LINK = [214, 211, 209]; // stone-300
+
+            // --- Utility Functions ---
+            const lerp = (a, b, t) => a + (b - a) * t;
+            const lerpColor = (c1, c2, t) => {
+                const r = Math.round(lerp(c1[0], c2[0], t));
+                const g = Math.round(lerp(c1[1], c2[1], t));
+                const b = Math.round(lerp(c1[2], c2[2], t));
+                return [r, g, b];
+            };
+            const toRGB = (c) => `rgb(${c[0]}, ${c[1]}, ${c[2]})`;
+            const toRGBA = (c, a) => `rgba(${c[0]}, ${c[1]}, ${c[2]}, ${a})`;
+
+            function createBird(id, startX, startY) {
+                const bird = document.createElementNS(svgNS, 'g');
+                bird.id = id;
+                bird.setAttribute('transform', `translate(${startX}, ${startY})`);
+
+                // Simple 'M' shape for a bird
+                const body = document.createElementNS(svgNS, 'path');
+                body.setAttribute('d', 'M0 10 Q 10 0, 20 10');
+                body.setAttribute('fill', 'none');
+                body.setAttribute('stroke', '#333');
+                body.setAttribute('stroke-width', '2');
+                
+                const wing = document.createElementNS(svgNS, 'path');
+                wing.id = 'bird-wing'; // Give ID for CSS animation
+                wing.setAttribute('d', 'M10 10 Q 15 0, 20 10');
+                wing.setAttribute('fill', 'none');
+                wing.setAttribute('stroke', '#333');
+                wing.setAttribute('stroke-width', '2');
+                
+                bird.appendChild(body);
+                bird.appendChild(wing); // Include wing for flapping
+                return bird;
+            }
+
+            function setupAnimation() {
+                w = window.innerWidth;
+                h = window.innerHeight;
+                
+                const svg = document.createElementNS(svgNS, 'svg');
+                svg.setAttribute('width', '100%');
+                svg.setAttribute('height', '100%');
+                svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+                svg.style.overflow = 'hidden';
+                animationContainer.innerHTML = '';
+                animationContainer.appendChild(svg);
+
+                // 1. Stars (create a bunch of them)
+                const stars = document.createElementNS(svgNS, 'g');
+                stars.id = 'stars-group';
+                for (let i = 0; i < 150; i++) {
+                    const star = document.createElementNS(svgNS, 'circle');
+                    star.setAttribute('cx', Math.random() * w);
+                    star.setAttribute('cy', Math.random() * h * 0.7); // Only in upper part
+                    star.setAttribute('r', Math.random() * 1.5 + 0.5);
+                    star.setAttribute('opacity', '0');
+                    star.classList.add('star');
+                    stars.appendChild(star);
+                }
+                svg.appendChild(stars);
+
+                // 2. Sun
+                const sun = document.createElementNS(svgNS, 'circle');
+                sun.id = 'sun';
+                sun.setAttribute('r', Math.min(w, h) * 0.08); // *** INCREASED SUN SIZE HERE ***
+                svg.appendChild(sun);
+
+                // 3. Mountains
+                const mountains = document.createElementNS(svgNS, 'path');
+                mountains.id = 'mountains';
+                // Simple path, starts off-screen left, goes to bottom, ends off-screen right
+                const mountainY = h * 0.75;
+                mountains.setAttribute('d', 
+                    `M -10,${h + 10} ` + // Start bottom left
+                    `L -10,${mountainY} ` + // Up to peak
+                    `C ${w * 0.2},${h * 0.6}, ${w * 0.3},${h * 0.65}, ${w * 0.5},${mountainY} ` + // Peak 1
+                    `S ${w * 0.7},${h * 0.8}, ${w * 0.8},${mountainY * 0.95} ` + // Peak 2
+                    `L ${w + 10},${mountainY * 0.9} ` + // To right
+                    `L ${w + 10},${h + 10} Z` // To bottom right
+                );
+                svg.appendChild(mountains);
+
+                // 4. Birds
+                const bird1 = createBird('bird1', w * 0.1, h * 0.2); // Adjusted start position
+                const bird2 = createBird('bird2', w * 0.5, h * 0.3); // Adjusted start position
+                svg.appendChild(bird1);
+                svg.appendChild(bird2);
+            }
+            
+            function updateAnimation(scrollPercent) {
+                // --- Sun Path ---
+                // Interpolate sun's position along an arc
+                const sunEl = document.getElementById('sun');
+                if (sunEl) {
+                    const sunRadius = parseFloat(sunEl.getAttribute('r'));
+                    // Adjusted start/end X and Y to keep bigger sun in view
+                    const sunStartX = w * 0.1; 
+                    const sunEndX = w * 0.9;
+                    const sunArcTopY = h * 0.1; // Highest point of the arc
+                    const sunArcBottomY = h * 0.85; // Lowest point of the arc
+
+                    const currentSunX = lerp(sunStartX, sunEndX, scrollPercent);
+                    
+                    // `tArc` is a value from 0 -> 1 -> 0 to make an arc
+                    const tArc = 1 - Math.abs(2 * scrollPercent - 1);
+                    const currentSunY = lerp(sunArcBottomY, sunArcTopY, tArc);
+
+                    // Add downward motion as it sets
+                    const finalSunY = currentSunY + (scrollPercent * h * 0.5); 
+
+                    sunEl.setAttribute('cx', currentSunX);
+                    sunEl.setAttribute('cy', finalSunY);
+                }
+
+                // --- Color Interpolation ---
+                // `tColor` is the main interpolation factor for colors
+                const tColor = scrollPercent;
+
+                // Sun color: Fades from yellow to red, then to sky color
+                const sunColorT = Math.min(tColor * 1.5, 1.0); // Faster transition
+                let sunColor = lerpColor(DAY_SUN, SETTING_SUN, sunColorT);
+                if (tColor > 0.8) {
+                    // After setting, fade sun to sky color
+                    sunColor = lerpColor(sunColor, NIGHT_SKY, (tColor - 0.8) / 0.2);
+                }
+
+                // Interpolate all colors
+                const sky = lerpColor(DAY_SKY, NIGHT_SKY, tColor);
+                const mtnFill = lerpColor(DAY_MOUNTAIN_FILL, NIGHT_MOUNTAIN_FILL, tColor);
+                const mtnStroke = lerpColor(DAY_MOUNTAIN_STROKE, NIGHT_MOUNTAIN_STROKE, tColor);
+                const glass = lerpColor(DAY_GLASS, NIGHT_GLASS, tColor);
+                const textPrimary = lerpColor(DAY_TEXT_PRIMARY, NIGHT_TEXT_PRIMARY, tColor);
+                const textSecondary = lerpColor(DAY_TEXT_SECONDARY, NIGHT_TEXT_SECONDARY, tColor);
+                const textLink = lerpColor(DAY_TEXT_LINK, NIGHT_TEXT_LINK, tColor);
+
+                // --- Apply Styles ---
+                
+                // 1. Apply to CSS variables for text/glass
+                rootStyle.setProperty('--sky-color', toRGB(sky));
+                rootStyle.setProperty('--mountain-fill', toRGB(mtnFill));
+                rootStyle.setProperty('--mountain-stroke', toRGB(mtnStroke));
+                rootStyle.setProperty('--glass-bg', toRGBA(glass, 0.85));
+                rootStyle.setProperty('--text-primary', toRGB(textPrimary));
+                rootStyle.setProperty('--text-secondary', toRGB(textSecondary));
+                rootStyle.setProperty('--text-link', toRGB(textLink));
+                
+                // 2. Apply directly to SVG elements
+                if (sunEl) sunEl.setAttribute('fill', toRGB(sunColor));
+                
+                // 3. Stars opacity
+                const starsOpacity = Math.max(0, (tColor - 0.6) / 0.4); // Stars fade in from 60% to 100%
+                document.querySelectorAll('#stars-group .star').forEach(star => {
+                    star.setAttribute('opacity', starsOpacity * Math.random()); // Staggered fade
+                });
+            }
+
+            function handleScroll() {
+                const scrollableHeight = manifestoContent.scrollHeight - manifestoContent.clientHeight;
+                const scrollTop = manifestoContent.scrollTop;
+                const scrollPercent = scrollableHeight > 0 ? scrollTop / scrollableHeight : 0;
+                
+                // Use requestAnimationFrame to smooth out the animation
+                window.requestAnimationFrame(() => {
+                    updateAnimation(scrollPercent);
+                });
+            }
+
+            manifestoContent.addEventListener('scroll', handleScroll, { passive: true });
+            
+            // Initial setup
+            setupAnimation();
+            handleScroll(); // Run once to set initial state
+
+            // Re-setup on resize
+            window.addEventListener('resize', () => {
+                setupAnimation();
+                handleScroll();
+            });
+        });
+    </script>
+</body>
+</html>
